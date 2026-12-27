@@ -1810,7 +1810,8 @@ a {
   position: absolute;
   z-index: 3;
   top: 2.2vh;
-  right: calc(3% + clamp(49px, 4.35vw, 74px));
+  /* Keep both the music and master volume controls clear of frame advance. */
+  right: calc(3% + clamp(100px, 9vw, 166px));
   background: #09090be0;
   color: white;
   border: 1px solid var(--line);
@@ -2107,7 +2108,7 @@ a {
   #view.paused .paused-status {
     inset: auto;
     left: 50%;
-    top: max(12%, calc(46% - min(50vw, 29.5vh) - 28px));
+    top: max(76px, 12%, calc(46% - min(50vw, 29.5vh) - 28px));
     transform: translateX(-50%);
   }
   #transport {
@@ -2148,6 +2149,17 @@ a {
   }
   .victory-banner {
     font-size: 19px;
+  }
+}
+@media (max-width: 420px) and (min-aspect-ratio: 11/10) {
+  #view.paused .paused-status {
+    right: 82px;
+  }
+  .paused-status > div {
+    min-width: 5em;
+  }
+  .paused-status > div span {
+    display: none;
   }
 }
 @media (max-aspect-ratio: 11/10) and (min-aspect-ratio: 7/10) {
@@ -4521,5 +4533,26 @@ dialog.review {
   }
   .history-note small {
     font-size: 11px;
+  }
+}
+
+/* One row of slow-motion angles below the primary rematch action. */
+.result-actions.replay-choices {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(4px, 0.6vw, 12px);
+}
+.replay-choices .secondary {
+  padding-inline: 3px;
+  min-width: 0;
+  gap: 0.34em;
+  white-space: nowrap;
+}
+.replay-choices .secondary svg {
+  width: 1.08em;
+  height: 1.08em;
+}
+@media (max-width: 445px), (max-height: 455px) {
+  .replay-choices .secondary svg {
+    display: none;
   }
 }
