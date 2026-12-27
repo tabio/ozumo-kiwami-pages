@@ -627,10 +627,15 @@ h2 {
   place-items: center;
   padding-bottom: 0.26em;
   font: 400 clamp(14px, min(1.23vw, 2vh), 25px)/1 var(--serif);
-  height: 2.03em;
-  width: 1.6em;
+  height: clamp(1.6em, 24%, 2.03em);
+  width: clamp(1.28em, 24%, 1.6em);
   background: linear-gradient(135deg, var(--seat), var(--seat) 75%, var(--dark));
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+}
+/* The first five portraits face right. Keep the flag clear of the rear knot. */
+#roster .card:nth-child(-n + 5) .flag {
+  left: auto;
+  right: 0;
 }
 .action {
   height: var(--foot);
@@ -801,7 +806,7 @@ h2 {
   :root {
     --pad: 4vw;
     --gap: clamp(6px, 1.8vw, 14px);
-    --rh: min(21.8vw, 13.3svh);
+    --rh: clamp(62px, 13.3svh, 21.8vw);
     --titlebar: clamp(56px, 8.5svh, 90px);
     --foot: clamp(80px, 11.5svh, 130px);
     --selection: calc(var(--rh) * 2 + var(--gap) + var(--titlebar) + var(--foot));
@@ -1310,6 +1315,16 @@ a {
   height: 118%;
   transform: scaleX(var(--flip));
 }
+@media (min-width: 561px) and (max-width: 900px) {
+  /* Fit the head in the narrow photo column, below the 立ち姿 button. */
+  .profile-pic img {
+    left: 45%;
+    top: 42px;
+    width: min(128%, 320px);
+    height: auto;
+    transform: translateX(-50%) scaleX(var(--flip));
+  }
+}
 .profile-pic div {
   position: absolute;
   inset: auto 0 0;
@@ -1508,7 +1523,7 @@ a {
     padding: 14px 16px;
   }
   .gallery-keys .card {
-    height: clamp(63px, 16.9vw, 101px);
+    height: calc(17vw + 11px);
   }
   .gallery-keys .caption {
     font-size: 12px;
@@ -1537,7 +1552,8 @@ a {
     height: 132px;
   }
   .profile-pic img {
-    height: 217%;
+    top: -3%;
+    height: 196%;
   }
   .profile-pic div {
     padding: 0 0 22px;
@@ -2272,7 +2288,7 @@ a {
   :root {
     --titlebar: 52px;
     --foot: 66px;
-    --rh: min(21vw, 12.8svh);
+    --rh: clamp(62px, 12.8svh, 21vw);
   }
   .roster-utilities button {
     padding: 0 0.65em;
@@ -2435,13 +2451,19 @@ a {
     display: none;
   }
   .stage-figure {
-    --fw: min(43vw, 43svh);
+    --fw: min(43vw, max(124px, calc(100svh - var(--selection) - 44px)));
+    top: 36px;
+    bottom: auto;
   }
   .tale {
     bottom: 2.3svh;
   }
+  .choose {
+    gap: 2px;
+  }
   .stats {
     font-size: 10px;
+    line-height: 1.2;
   }
   .big-name {
     font-size: 18px;
